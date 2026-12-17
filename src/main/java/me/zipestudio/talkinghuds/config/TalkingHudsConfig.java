@@ -81,8 +81,6 @@ public class TalkingHudsConfig {
 	private int backgroundOpacity;
 	private double fadeSeconds;
 
-	private TalkingHudsConfig() { throw new IllegalArgumentException(); }
-
 	public static TalkingHudsConfig getInstance() {
 		return INSTANCE == null ? reload() : INSTANCE;
 	}
