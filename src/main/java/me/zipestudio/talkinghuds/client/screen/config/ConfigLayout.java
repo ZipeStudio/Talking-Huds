@@ -1,8 +1,9 @@
-package me.zipestudio.talkinghuds.client.screen.settings;
+package me.zipestudio.talkinghuds.client.screen.config;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 
-public final class SettingsLayout {
+public final class ConfigLayout {
 
 	public static final int MIN_SIDEBAR_WIDTH = 120;
 	public static final int MAX_SIDEBAR_WIDTH = 180;
@@ -33,7 +34,7 @@ public final class SettingsLayout {
 	public void measure(int screenWidth, int screenHeight, boolean sidebarLeft) {
 		this.sidebarLeft = sidebarLeft;
 		this.screenHeight = screenHeight;
-		this.sidebarWidth = Math.max(MIN_SIDEBAR_WIDTH, Math.min(MAX_SIDEBAR_WIDTH, screenWidth / 3));
+		this.sidebarWidth = Math.clamp(screenWidth / 3, MIN_SIDEBAR_WIDTH, MAX_SIDEBAR_WIDTH);
 		this.panelLeft = sidebarLeft ? EDGE : screenWidth - EDGE - panelWidth();
 		this.panelRight = panelLeft + panelWidth();
 		this.panelTop = EDGE;
@@ -51,7 +52,7 @@ public final class SettingsLayout {
 		this.contentBottom = footerY - FRAME_PAD - 1;
 	}
 
-	public void frame(SettingsPainter painter, Component title) {
+	public void frame(ConfigPainter painter, Component title) {
 		painter.panel(panelLeft, panelTop, panelRight, panelBottom);
 		painter.title(title, (panelLeft + panelRight) / 2, panelTop + (TITLE_HEIGHT - 8) / 2);
 		painter.rule(contentLeft, contentTop - 1, sidebarWidth);
@@ -79,7 +80,7 @@ public final class SettingsLayout {
 		return x >= panelLeft && x < panelRight && y >= panelTop && y < panelBottom;
 	}
 
-	public Column column(SettingsPainter painter, int scroll) {
+	public Column column(ConfigPainter painter, int scroll) {
 		return new Column(painter, contentLeft, sidebarWidth, contentTop + GAP - scroll);
 	}
 
@@ -96,14 +97,14 @@ public final class SettingsLayout {
 
 	public static final class Column {
 
-		private final SettingsPainter painter;
+		private final ConfigPainter painter;
 		private final int x;
 		private final int width;
 		private final int top;
 		private int cursorY;
 		private boolean afterRow;
 
-		private Column(SettingsPainter painter, int x, int width, int top) {
+		private Column(ConfigPainter painter, int x, int width, int top) {
 			this.painter = painter;
 			this.x = x;
 			this.width = width;

@@ -1,4 +1,4 @@
-package me.zipestudio.talkinghuds.client.screen.settings;
+package me.zipestudio.talkinghuds.client.screen.config;
 
 import me.zipestudio.talkinghuds.client.render.Draw;
 import net.minecraft.client.gui.Font;
@@ -28,7 +28,7 @@ public final class ChoiceDropdown {
 	private Object chosen;
 	private Function<Object, Component> labels = value -> Component.empty();
 	@Nullable
-	private SettingOption.CellIcon<Object> icon;
+	private ConfigOption.CellIcon<Object> icon;
 	private Consumer<Object> onPick = value -> {
 	};
 	private int columns = 1;
@@ -52,7 +52,7 @@ public final class ChoiceDropdown {
 
 	@SuppressWarnings("unchecked")
 	public <T> void open(AbstractWidget owner, int screenHeight, List<T> values, T chosen,
-	                     Function<T, Component> labels, int columns, @Nullable SettingOption.CellIcon<T> icon,
+	                     Function<T, Component> labels, int columns, @Nullable ConfigOption.CellIcon<T> icon,
 	                     Consumer<T> onPick) {
 		this.owner = owner;
 		this.values = (List<Object>) values;

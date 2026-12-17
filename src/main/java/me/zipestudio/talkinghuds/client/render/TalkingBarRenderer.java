@@ -4,7 +4,7 @@ package me.zipestudio.talkinghuds.client.render;
 import me.zipestudio.talkinghuds.client.THClient;
 import me.zipestudio.talkinghuds.client.THManager;
 import me.zipestudio.talkinghuds.client.voice.TalkerProfile;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import me.zipestudio.talkinghuds.config.option.AccentColor;
 import me.zipestudio.talkinghuds.config.option.DisplayMode;
 import net.minecraft.client.Camera;
@@ -53,14 +53,14 @@ public final class TalkingBarRenderer {
 	}
 
 	public static void drawBackground(GuiGraphicsExtractor graphics) {
-		graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+		graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED,
 				net.minecraft.resources.Identifier.withDefaultNamespace("hud/locator_bar_background"),
 				barLeft(graphics.guiWidth()), barTop(graphics.guiHeight()), BAR_WIDTH, BAR_HEIGHT);
 	}
 
 	public static boolean coversWaypoint(TrackedWaypoint waypoint) {
 		Minecraft mc = Minecraft.getInstance();
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		UUID uuid = waypoint.id().left().orElse(null);
 		Entity cameraEntity = mc.getCameraEntity();
 		if (uuid == null || mc.level == null || cameraEntity == null || uuid.equals(cameraEntity.getUUID())
@@ -88,7 +88,7 @@ public final class TalkingBarRenderer {
 
 	private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getInstance();
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		if (!config.isEnableMod() || config.getDisplayMode() != DisplayMode.LOCATOR_BAR) {
 			return;
 		}
@@ -144,7 +144,7 @@ public final class TalkingBarRenderer {
 		BAR_ANIMATOR.endFrame();
 	}
 
-	public static void drawTalker(GuiGraphicsExtractor graphics, Font font, LeafyConfig config, Talker talker, int markerCenterX,
+	public static void drawTalker(GuiGraphicsExtractor graphics, Font font, TalkingHudsConfig config, Talker talker, int markerCenterX,
 	                              float grow, float volume, int rgb) {
 		int dotCenterY = dotCenterY(graphics.guiHeight());
 		int headSize = config.getHeadSize();

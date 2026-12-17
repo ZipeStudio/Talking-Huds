@@ -1,7 +1,7 @@
 package me.zipestudio.talkinghuds.client.voice;
 
 import me.zipestudio.talkinghuds.TalkingHuds;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -79,7 +79,7 @@ public class PlasmoVoiceAddon implements AddonInitializer {
 	}
 
 	private static boolean isEnabled() {
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		return config.isEnableMod() && config.isUsePlasmoVoice();
 	}
 }

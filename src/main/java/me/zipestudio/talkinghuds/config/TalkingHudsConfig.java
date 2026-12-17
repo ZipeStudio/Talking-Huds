@@ -24,7 +24,7 @@ import static me.zipestudio.talkinghuds.utils.CodecUtils.option;
 @Getter
 @Setter
 @AllArgsConstructor
-public class LeafyConfig {
+public class TalkingHudsConfig {
 
 	public static final int HEAD_SIZE_MIN = 8;
 	public static final int HEAD_SIZE_MAX = 32;
@@ -36,32 +36,32 @@ public class LeafyConfig {
 	public static final int NAME_LENGTH_MIN = 3;
 	public static final int NAME_LENGTH_MAX = 16;
 
-	public static final Codec<LeafyConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			option("enableMod", true, Codec.BOOL, LeafyConfig::isEnableMod),
-			option("usePlasmoVoice", true, Codec.BOOL, LeafyConfig::isUsePlasmoVoice),
-			option("useSimpleVoiceChat", true, Codec.BOOL, LeafyConfig::isUseSimpleVoiceChat),
-			option("displayMode", DisplayMode.HEADS_ROW, DisplayMode.CODEC, LeafyConfig::getDisplayMode),
-			option("hudAnchor", HudAnchor.TOP_LEFT, HudAnchor.CODEC, LeafyConfig::getHudAnchor),
+	public static final Codec<TalkingHudsConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			option("enableMod", true, Codec.BOOL, TalkingHudsConfig::isEnableMod),
+			option("usePlasmoVoice", true, Codec.BOOL, TalkingHudsConfig::isUsePlasmoVoice),
+			option("useSimpleVoiceChat", true, Codec.BOOL, TalkingHudsConfig::isUseSimpleVoiceChat),
+			option("displayMode", DisplayMode.HEADS_ROW, DisplayMode.CODEC, TalkingHudsConfig::getDisplayMode),
+			option("hudAnchor", HudAnchor.TOP_LEFT, HudAnchor.CODEC, TalkingHudsConfig::getHudAnchor),
 			option("offset", List.of(0, 0), Codec.INT.listOf(), config -> List.of(config.getOffsetX(), config.getOffsetY())),
-			option("headSize", 10, Codec.INT, LeafyConfig::getHeadSize),
-			option("speakingAnimation", SpeakingAnimation.PULSE, SpeakingAnimation.CODEC, LeafyConfig::getSpeakingAnimation),
-			option("highlight", true, Codec.BOOL, LeafyConfig::isHighlight),
-			option("accentColor", AccentColor.PLAYER, AccentColor.CODEC, LeafyConfig::getAccentColor),
-			option("showNames", false, Codec.BOOL, LeafyConfig::isShowNames),
-			option("nameLength", NAME_LENGTH_MAX, Codec.INT, LeafyConfig::getNameLength),
-			option("showSelf", false, Codec.BOOL, LeafyConfig::isShowSelf),
-			option("maxTalkers", 4, Codec.INT, LeafyConfig::getMaxTalkers),
-			option("backgroundOpacity", 50, Codec.INT, LeafyConfig::getBackgroundOpacity),
-			option("fadeSeconds", 1.2, Codec.DOUBLE, LeafyConfig::getFadeSeconds)
+			option("headSize", 10, Codec.INT, TalkingHudsConfig::getHeadSize),
+			option("speakingAnimation", SpeakingAnimation.PULSE, SpeakingAnimation.CODEC, TalkingHudsConfig::getSpeakingAnimation),
+			option("highlight", true, Codec.BOOL, TalkingHudsConfig::isHighlight),
+			option("accentColor", AccentColor.PLAYER, AccentColor.CODEC, TalkingHudsConfig::getAccentColor),
+			option("showNames", false, Codec.BOOL, TalkingHudsConfig::isShowNames),
+			option("nameLength", NAME_LENGTH_MAX, Codec.INT, TalkingHudsConfig::getNameLength),
+			option("showSelf", false, Codec.BOOL, TalkingHudsConfig::isShowSelf),
+			option("maxTalkers", 4, Codec.INT, TalkingHudsConfig::getMaxTalkers),
+			option("backgroundOpacity", 50, Codec.INT, TalkingHudsConfig::getBackgroundOpacity),
+			option("fadeSeconds", 1.2, Codec.DOUBLE, TalkingHudsConfig::getFadeSeconds)
 	).apply(instance, (enableMod, usePlasmoVoice, useSimpleVoiceChat, displayMode, hudAnchor, offset, headSize,
 			speakingAnimation, highlight, accentColor, showNames, nameLength, showSelf, maxTalkers, backgroundOpacity, fadeSeconds) ->
-			new LeafyConfig(enableMod, usePlasmoVoice, useSimpleVoiceChat, displayMode, hudAnchor,
+			new TalkingHudsConfig(enableMod, usePlasmoVoice, useSimpleVoiceChat, displayMode, hudAnchor,
 					offset.isEmpty() ? 0 : offset.get(0), offset.size() < 2 ? 0 : offset.get(1), headSize, speakingAnimation,
 					highlight, accentColor, showNames, nameLength, showSelf, maxTalkers, backgroundOpacity, fadeSeconds)));
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(TalkingHuds.MOD_NAME + "/Config");
 
-	private static LeafyConfig INSTANCE;
+	private static TalkingHudsConfig INSTANCE;
 
 	private boolean enableMod;
 	private boolean usePlasmoVoice;
@@ -81,21 +81,21 @@ public class LeafyConfig {
 	private int backgroundOpacity;
 	private double fadeSeconds;
 
-	private LeafyConfig() { throw new IllegalArgumentException(); }
+	private TalkingHudsConfig() { throw new IllegalArgumentException(); }
 
-	public static LeafyConfig getInstance() {
+	public static TalkingHudsConfig getInstance() {
 		return INSTANCE == null ? reload() : INSTANCE;
 	}
 
-	public static LeafyConfig reload() {
-		return INSTANCE = LeafyConfig.read();
+	public static TalkingHudsConfig reload() {
+		return INSTANCE = TalkingHudsConfig.read();
 	}
 
-	public static LeafyConfig getNewInstance() {
+	public static TalkingHudsConfig getNewInstance() {
 		return CodecUtils.parseNewInstanceHacky(CODEC);
 	}
 
-	private static LeafyConfig read() {
+	private static TalkingHudsConfig read() {
 		return ConfigUtils.readConfig(CODEC, configFile(), LOGGER).clamp();
 	}
 
@@ -107,19 +107,19 @@ public class LeafyConfig {
 		ConfigUtils.saveConfig(this, CODEC, configFile(), LOGGER);
 	}
 
-	public LeafyConfig clamp() {
+	public TalkingHudsConfig clamp() {
 		//? if <1.21.6 {
 		/*if (this.displayMode == DisplayMode.LOCATOR_BAR) {
 			this.displayMode = DisplayMode.HEADS_ROW;
 		}
 		*///?}
-		this.headSize = Mth.clamp(this.headSize, HEAD_SIZE_MIN, HEAD_SIZE_MAX);
-		this.nameLength = Mth.clamp(this.nameLength, NAME_LENGTH_MIN, NAME_LENGTH_MAX);
-		this.maxTalkers = Mth.clamp(this.maxTalkers, MAX_TALKERS_MIN, MAX_TALKERS_MAX);
-		this.backgroundOpacity = Mth.clamp(this.backgroundOpacity, 0, 100);
-		this.fadeSeconds = Mth.clamp(this.fadeSeconds, FADE_MIN, FADE_MAX);
-		this.offsetX = Mth.clamp(this.offsetX, -OFFSET_LIMIT, OFFSET_LIMIT);
-		this.offsetY = Mth.clamp(this.offsetY, -OFFSET_LIMIT, OFFSET_LIMIT);
+		this.headSize = Math.clamp(this.headSize, HEAD_SIZE_MIN, HEAD_SIZE_MAX);
+		this.nameLength = Math.clamp(this.nameLength, NAME_LENGTH_MIN, NAME_LENGTH_MAX);
+		this.maxTalkers = Math.clamp(this.maxTalkers, MAX_TALKERS_MIN, MAX_TALKERS_MAX);
+		this.backgroundOpacity = Math.clamp(this.backgroundOpacity, 0, 100);
+		this.fadeSeconds = Math.clamp(this.fadeSeconds, FADE_MIN, FADE_MAX);
+		this.offsetX = Math.clamp(this.offsetX, -OFFSET_LIMIT, OFFSET_LIMIT);
+		this.offsetY = Math.clamp(this.offsetY, -OFFSET_LIMIT, OFFSET_LIMIT);
 		return this;
 	}
 

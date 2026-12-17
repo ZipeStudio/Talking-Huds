@@ -2,7 +2,7 @@ package me.zipestudio.talkinghuds.client.render;
 
 import me.zipestudio.talkinghuds.client.THManager;
 import me.zipestudio.talkinghuds.client.voice.TalkerProfile;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 public record Talker(UUID uuid, double volume, float presence, boolean talking, FaceTexture face, Component name) {
 
-	public static List<Talker> collectVisible(Minecraft mc, LeafyConfig config) {
+	public static List<Talker> collectVisible(Minecraft mc, TalkingHudsConfig config) {
 		List<Talker> talkers = new ArrayList<>();
 		if (mc.player == null || mc.level == null || THManager.isEmpty()) {
 			return talkers;

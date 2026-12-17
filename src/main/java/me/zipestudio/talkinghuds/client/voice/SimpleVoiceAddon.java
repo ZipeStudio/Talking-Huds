@@ -6,7 +6,7 @@ import de.maxhenkel.voicechat.api.events.ClientReceiveSoundEvent;
 import de.maxhenkel.voicechat.api.events.ClientSoundEvent;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import me.zipestudio.talkinghuds.TalkingHuds;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
@@ -76,7 +76,7 @@ public class SimpleVoiceAddon implements VoicechatPlugin {
 	}
 
 	private static boolean isEnabled() {
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		return config.isEnableMod() && config.isUseSimpleVoiceChat();
 	}
 }

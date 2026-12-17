@@ -1,7 +1,7 @@
 package me.zipestudio.talkinghuds.client.render;
 
 import me.zipestudio.talkinghuds.TalkingHuds;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import me.zipestudio.talkinghuds.config.option.SpeakingAnimation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -36,17 +36,17 @@ public final class FaceRenderer {
 		};
 	}
 
-	public static void draw(GuiGraphicsExtractor graphics, LeafyConfig config, FaceTexture face, int centerX, int centerY,
+	public static void draw(GuiGraphicsExtractor graphics, TalkingHudsConfig config, FaceTexture face, int centerX, int centerY,
 	                        int size, float volume, float alpha, UUID player) {
 		draw(graphics, config, face, centerX, centerY, size, volume, alpha, player, config.getAccentColor().colorFor(player));
 	}
 
-	public static void draw(GuiGraphicsExtractor graphics, LeafyConfig config, FaceTexture face, int centerX, int centerY,
+	public static void draw(GuiGraphicsExtractor graphics, TalkingHudsConfig config, FaceTexture face, int centerX, int centerY,
 	                        int size, float volume, float alpha, UUID player, int rgb) {
 		draw(graphics, config, face, centerX, centerY, size, volume, alpha, player, rgb, false);
 	}
 
-	public static void draw(GuiGraphicsExtractor graphics, LeafyConfig config, FaceTexture face, int centerX, int centerY,
+	public static void draw(GuiGraphicsExtractor graphics, TalkingHudsConfig config, FaceTexture face, int centerX, int centerY,
 	                        int size, float volume, float alpha, UUID player, int rgb, boolean steadyHighlight) {
 		if (size <= 0 || alpha <= 0.01f) {
 			return;
@@ -82,7 +82,7 @@ public final class FaceRenderer {
 		}
 	}
 
-	public static int backgroundArgb(LeafyConfig config, float alpha) {
+	public static int backgroundArgb(TalkingHudsConfig config, float alpha) {
 		return Draw.argb(config.getBackgroundOpacity() / 100f * alpha, 0x000000);
 	}
 

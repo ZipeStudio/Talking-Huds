@@ -9,12 +9,12 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import me.zipestudio.talkinghuds.client.THClient;
 import me.zipestudio.talkinghuds.client.THManager;
 import me.zipestudio.talkinghuds.client.voice.AudioUtils;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import me.zipestudio.talkinghuds.config.option.DisplayMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.RemotePlayer;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
@@ -81,11 +81,11 @@ public final class DevTools {
 								.executes(ctx -> customSpawn(StringArgumentType.getString(ctx, "player")))))
 				.then(DevTools.<S>literal("tp")
 						.then(RequiredArgumentBuilder.<S, String>argument("dummy", StringArgumentType.word())
-								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(dummyNames(), builder))
+								.suggests((ctx, builder) -> SuggestionContext.suggest(dummyNames(), builder))
 								.executes(ctx -> teleport(StringArgumentType.getString(ctx, "dummy")))))
 				.then(DevTools.<S>literal("remove")
 						.then(RequiredArgumentBuilder.<S, String>argument("dummy", StringArgumentType.word())
-								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(dummyNames(), builder))
+								.suggests((ctx, builder) -> SuggestionContext.suggest(dummyNames(), builder))
 								.executes(ctx -> remove(StringArgumentType.getString(ctx, "dummy")))))
 				.then(DevTools.<S>literal("clear").executes(ctx -> clear()))
 				.then(DevTools.<S>literal("talk")
@@ -237,7 +237,7 @@ public final class DevTools {
 	}
 
 	private static int setMode(DisplayMode mode) {
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		config.setDisplayMode(mode);
 		config.saveAsync();
 		return 1;

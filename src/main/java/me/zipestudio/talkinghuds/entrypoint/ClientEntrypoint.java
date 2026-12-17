@@ -19,10 +19,13 @@ public class ClientEntrypoint implements ClientModInitializer {
 		THKeybinding.ALL.forEach(ClientEntrypoint::registerKey);
 		ClientTickEvents.END_CLIENT_TICK.register(THClient::onClientTick);
 
-		//? if >=1.21.6 {
+		//? if >=26.4 {
 		net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(TalkingHuds.id("talking_hud"),
+				TalkingOverlayRenderer::render);
+		//?} elif >=1.21.6 {
+		/*net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(TalkingHuds.id("talking_hud"),
 				(graphics, deltaTracker) -> TalkingOverlayRenderer.render(graphics));
-		//?} else {
+		*///?} else {
 		/*net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register(
 				(graphics, tickDelta) -> TalkingOverlayRenderer.render(graphics));
 		*///?}
@@ -50,7 +53,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+//? if >=26.4 {
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+//?} else {
+/^import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+^///?}
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -64,8 +71,13 @@ public class ClientEntrypoint {
 		integration.register(container);
 
 		modBus.addListener(RegisterKeyMappingsEvent.class, event -> THKeybinding.ALL.forEach(event::register));
-		modBus.addListener(RegisterGuiLayersEvent.class, event -> event.registerAboveAll(TalkingHuds.id("talking_hud"),
+		//? if >=26.4 {
+		modBus.addListener(RegisterHudLayersEvent.class, event -> event.registerAboveAll(TalkingHuds.id("talking_hud"),
+				TalkingOverlayRenderer::render));
+		//?} else {
+		/^modBus.addListener(RegisterGuiLayersEvent.class, event -> event.registerAboveAll(TalkingHuds.id("talking_hud"),
 				(graphics, deltaTracker) -> TalkingOverlayRenderer.render(graphics)));
+		^///?}
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,
 				event -> THClient.onClientTick(Minecraft.getInstance()));
 	}

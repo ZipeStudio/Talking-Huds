@@ -1,5 +1,7 @@
 package me.zipestudio.talkinghuds.client.render;
 
+import net.minecraft.util.Mth;
+
 public final class Anim {
 
 	private static long clockOverride = -1;
@@ -20,7 +22,7 @@ public final class Anim {
 	}
 
 	public static float clamp01(float value) {
-		return Math.max(0f, Math.min(1f, value));
+		return Math.clamp(value, 0f, 1f);
 	}
 
 	public static float approach(float current, float target, float dtSeconds, float tau) {

@@ -4,7 +4,7 @@ import me.zipestudio.talkinghuds.client.THClient;
 import me.zipestudio.talkinghuds.TalkingHuds;
 import me.zipestudio.talkinghuds.client.THManager;
 import me.zipestudio.talkinghuds.client.voice.TalkerProfile;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import me.zipestudio.talkinghuds.config.option.DisplayMode;
 import me.zipestudio.talkinghuds.mixin.SubtitleOverlayHolder;
 import net.minecraft.client.Minecraft;
@@ -30,7 +30,7 @@ public final class VanillaSubtitles {
 	}
 
 	public static void tick(Minecraft mc) {
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		if (!config.isEnableMod() || config.getDisplayMode() != DisplayMode.SUBTITLES
 				|| mc.player == null || mc.level == null || !isEnabledInOptions(mc) || THManager.isEmpty()
 				|| THClient.hideTalkers(mc)) {
@@ -60,12 +60,18 @@ public final class VanillaSubtitles {
 	}
 
 	private static void report(SubtitleOverlay overlay, String text, double x, double y, double z) {
-		WeighedSoundEvents event = new WeighedSoundEvents(SOUND_ID, text);
+		//? if >=26.4 {
+		WeighedSoundEvents event = new WeighedSoundEvents(net.minecraft.network.chat.Component.literal(text));
+		//?} else {
+		/*WeighedSoundEvents event = new WeighedSoundEvents(SOUND_ID, text);
+		*///?}
 		SoundInstance sound = new SimpleSoundInstance(SOUND_ID, SoundSource.PLAYERS, 1f, 1f, RANDOM,
 				false, 0, SoundInstance.Attenuation.LINEAR, x, y, z, false);
-		//? if >=1.21 {
-		overlay.onPlaySound(sound, event, RANGE);
-		//?} else {
+		//? if >=26.4 {
+		overlay.onPlaySound(sound, event, RANGE, true);
+		//?} elif >=1.21 {
+		/*overlay.onPlaySound(sound, event, RANGE);
+		*///?} else {
 		/*overlay.onPlaySound(sound, event);
 		*///?}
 	}

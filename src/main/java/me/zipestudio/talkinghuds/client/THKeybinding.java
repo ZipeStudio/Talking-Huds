@@ -2,7 +2,7 @@ package me.zipestudio.talkinghuds.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import me.zipestudio.talkinghuds.TalkingHuds;
-import me.zipestudio.talkinghuds.client.screen.SettingsScreen;
+import me.zipestudio.talkinghuds.client.screen.ConfigScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
@@ -17,7 +17,7 @@ public final class THKeybinding {
 	*///?}
 
 	public static final KeyMapping OPEN_SETTINGS = new KeyMapping(
-			TalkingHuds.MOD_ID + ".keybinding.settings",
+			TalkingHuds.MOD_ID + ".keybinding.config",
 			InputConstants.UNKNOWN.getValue(),
 			CATEGORY
 	);
@@ -30,7 +30,7 @@ public final class THKeybinding {
 	public static void handle(Minecraft client) {
 		while (OPEN_SETTINGS.consumeClick()) {
 			if (client.player != null) {
-				THClient.setScreen(client, new SettingsScreen(THClient.getScreen(client)));
+				THClient.setScreen(client, new ConfigScreen(THClient.getScreen(client)));
 			}
 		}
 	}

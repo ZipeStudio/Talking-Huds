@@ -1,6 +1,6 @@
 package me.zipestudio.talkinghuds.mixin;
 
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +13,7 @@ public class PlasmoVoiceIconsMixin {
 
 	@Inject(method = {"renderIcon", "renderEntity", "onRender"}, at = @At("HEAD"), cancellable = true, require = 0, remap = false)
 	private void talking_huds$hideOverlay(CallbackInfo ci) {
-		LeafyConfig config = LeafyConfig.getInstance();
+		TalkingHudsConfig config = TalkingHudsConfig.getInstance();
 		if (config.isEnableMod() && config.isUsePlasmoVoice()) {
 			ci.cancel();
 		}

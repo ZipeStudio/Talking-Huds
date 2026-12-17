@@ -1,4 +1,4 @@
-package me.zipestudio.talkinghuds.client.screen.settings;
+package me.zipestudio.talkinghuds.client.screen.config;
 
 import me.zipestudio.talkinghuds.TalkingHuds;
 import me.zipestudio.talkinghuds.client.THManager;
@@ -14,7 +14,7 @@ import me.zipestudio.talkinghuds.client.render.TalkerAnimator;
 import me.zipestudio.talkinghuds.client.render.TalkingOverlayRenderer;
 import me.zipestudio.talkinghuds.client.render.VanillaSubtitles;
 import me.zipestudio.talkinghuds.client.voice.TalkerProfile;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import me.zipestudio.talkinghuds.config.option.DisplayMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -71,7 +71,7 @@ public final class HudPreview {
 		return bounds.contains(x, y);
 	}
 
-	public void render(GuiGraphicsExtractor graphics, Font font, LeafyConfig config, SettingsLayout layout) {
+	public void render(GuiGraphicsExtractor graphics, Font font, TalkingHudsConfig config, ConfigLayout layout) {
 		Anim.useClock(clock());
 		try {
 			renderAt(graphics, font, config, layout);
@@ -80,7 +80,7 @@ public final class HudPreview {
 		}
 	}
 
-	private void renderAt(GuiGraphicsExtractor graphics, Font font, LeafyConfig config, SettingsLayout layout) {
+	private void renderAt(GuiGraphicsExtractor graphics, Font font, TalkingHudsConfig config, ConfigLayout layout) {
 		List<Talker> talkers = collectTalkers(config);
 		selectionPad = TalkingOverlayRenderer.edge(config) + 2;
 		animator.beginFrame(frozen);
@@ -100,7 +100,7 @@ public final class HudPreview {
 		}
 	}
 
-	private List<Talker> collectTalkers(LeafyConfig config) {
+	private List<Talker> collectTalkers(TalkingHudsConfig config) {
 		long now = clock();
 		long fadeMs = config.getFadeMs();
 		List<Talker> talkers = new ArrayList<>();
@@ -147,7 +147,7 @@ public final class HudPreview {
 
 	private static final double[] BAR_YAWS = {-42, -14, 17, 45};
 
-	private void renderBar(GuiGraphicsExtractor graphics, Font font, LeafyConfig config, List<Talker> talkers) {
+	private void renderBar(GuiGraphicsExtractor graphics, Font font, TalkingHudsConfig config, List<Talker> talkers) {
 		//? if >=1.21.6 {
 		TalkingBarRenderer.drawBackground(graphics);
 		for (int i = 0; i < talkers.size(); i++) {
@@ -159,7 +159,7 @@ public final class HudPreview {
 		//?}
 	}
 
-	private void renderSubtitles(GuiGraphicsExtractor graphics, Font font, List<Talker> talkers, SettingsLayout layout) {
+	private void renderSubtitles(GuiGraphicsExtractor graphics, Font font, List<Talker> talkers, ConfigLayout layout) {
 		String[] arrows = {"<", ">", " ", "<"};
 		int maxWidth = 0;
 		List<Component> lines = new ArrayList<>();
@@ -194,10 +194,10 @@ public final class HudPreview {
 		Draw.frame(graphics, left, top, right, bottom, 1, SELECT_COLOR);
 	}
 
-	public void drawWarnings(GuiGraphicsExtractor graphics, Font font, LeafyConfig config, SettingsLayout layout, @Nullable Minecraft minecraft) {
+	public void drawWarnings(GuiGraphicsExtractor graphics, Font font, TalkingHudsConfig config, ConfigLayout layout, @Nullable Minecraft minecraft) {
 		if (config.getDisplayMode() == DisplayMode.SUBTITLES && minecraft != null && !VanillaSubtitles.isEnabledInOptions(minecraft)) {
 			int maxWidth = layout.previewRight - layout.previewLeft - 16;
-			Draw.wrappedCenteredText(graphics, font, TalkingHuds.text("settings.hint.subtitles_off"),
+			Draw.wrappedCenteredText(graphics, font, TalkingHuds.text("config.hint.subtitles_off"),
 					layout.previewCenterX(), layout.screenHeight / 2, maxWidth, 0xFFFFC857);
 		}
 	}

@@ -1,7 +1,7 @@
-package me.zipestudio.talkinghuds.client.screen.settings;
+package me.zipestudio.talkinghuds.client.screen.config;
 
-import me.zipestudio.talkinghuds.client.screen.settings.SettingOption.Slider;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.client.screen.config.ConfigOption.Slider;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -9,10 +9,10 @@ import net.minecraft.util.Mth;
 public final class ValueSlider extends AbstractSliderButton {
 
 	private final Slider option;
-	private final LeafyConfig config;
+	private final TalkingHudsConfig config;
 	private final Runnable onChange;
 
-	ValueSlider(SettingsLayout.Slot slot, Slider option, LeafyConfig config, Runnable onChange) {
+	ValueSlider(ConfigLayout.Slot slot, Slider option, TalkingHudsConfig config, Runnable onChange) {
 		super(slot.x(), slot.y(), slot.width(), slot.height(), Component.empty(), fraction(option, config));
 		this.option = option;
 		this.config = config;
@@ -20,8 +20,8 @@ public final class ValueSlider extends AbstractSliderButton {
 		updateMessage();
 	}
 
-	private static double fraction(Slider option, LeafyConfig config) {
-		return Mth.clamp((option.get(config) - option.min()) / (option.max() - option.min()), 0.0, 1.0);
+	private static double fraction(Slider option, TalkingHudsConfig config) {
+		return Math.clamp((option.get(config) - option.min()) / (option.max() - option.min()), 0.0, 1.0);
 	}
 
 	public void sync() {

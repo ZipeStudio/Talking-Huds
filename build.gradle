@@ -70,6 +70,12 @@ stonecutter {
 	replacements.string(current.parsed >= "26.1") {
 		replace("GuiGraphics", "GuiGraphicsExtractor")
 	}
+	replacements.string(current.parsed >= "26.4") {
+		replace("commands.SharedSuggestionProvider", "commands.suggestions.SuggestionContext")
+		replace("SharedSuggestionProvider", "SuggestionContext")
+		replace("Mth.clamp(", "Math.clamp(")
+		replace("renderer.RenderPipelines.GUI_TEXTURED", "gui.GuiPipeline.TEXTURED")
+	}
 }
 
 mossyResources {

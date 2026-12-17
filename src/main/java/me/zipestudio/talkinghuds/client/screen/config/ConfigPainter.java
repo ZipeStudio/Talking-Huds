@@ -1,4 +1,4 @@
-package me.zipestudio.talkinghuds.client.screen.settings;
+package me.zipestudio.talkinghuds.client.screen.config;
 
 import me.zipestudio.talkinghuds.client.render.Draw;
 import net.minecraft.client.gui.Font;
@@ -9,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class SettingsPainter {
+public final class ConfigPainter {
 
 	private static final int COLOR_BACKDROP = 0xC0101010;
 	private static final int COLOR_BORDER = 0xFF555555;
@@ -28,7 +28,7 @@ public final class SettingsPainter {
 	private int clipTop;
 	private int clipBottom = Integer.MAX_VALUE;
 
-	public SettingsPainter(Font font) {
+	public ConfigPainter(Font font) {
 		this.font = font;
 	}
 

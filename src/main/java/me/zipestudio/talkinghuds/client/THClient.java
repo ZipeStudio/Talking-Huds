@@ -2,9 +2,9 @@ package me.zipestudio.talkinghuds.client;
 
 import me.zipestudio.talkinghuds.TalkingHuds;
 import me.zipestudio.talkinghuds.client.render.VanillaSubtitles;
-import me.zipestudio.talkinghuds.client.screen.SettingsScreen;
+import me.zipestudio.talkinghuds.client.screen.ConfigScreen;
 import me.zipestudio.talkinghuds.client.voice.PlasmoVoiceAddon;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import me.zipestudio.talkinghuds.dev.DevTools;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -21,7 +21,7 @@ public final class THClient {
 	}
 
 	public static void onInitializeClient() {
-		LeafyConfig.getInstance();
+		TalkingHudsConfig.getInstance();
 		if (TalkingHuds.isModLoaded("plasmovoice")) {
 			PlasmoVoiceAddon.register();
 		}
@@ -36,7 +36,7 @@ public final class THClient {
 		if (TalkingHuds.isModLoaded("plasmovoice")) {
 			PlasmoVoiceAddon.tick();
 		}
-		THManager.cleanup(LeafyConfig.getInstance().getFadeMs(), System.currentTimeMillis());
+		THManager.cleanup(TalkingHudsConfig.getInstance().getFadeMs(), System.currentTimeMillis());
 		VanillaSubtitles.tick(client);
 		THKeybinding.handle(client);
 		if (devTicker != null) {
@@ -71,6 +71,6 @@ public final class THClient {
 		//?} else {
 		/*boolean hidden = client.options.hideGui;
 		*///?}
-		return hidden || getScreen(client) instanceof SettingsScreen;
+		return hidden || getScreen(client) instanceof ConfigScreen;
 	}
 }

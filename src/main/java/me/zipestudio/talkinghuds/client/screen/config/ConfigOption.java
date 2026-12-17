@@ -1,10 +1,11 @@
-package me.zipestudio.talkinghuds.client.screen.settings;
+package me.zipestudio.talkinghuds.client.screen.config;
 
 import me.zipestudio.talkinghuds.TalkingHuds;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BiConsumer;
@@ -15,61 +16,61 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
 
-public sealed interface SettingOption permits SettingOption.Toggle, SettingOption.Choice, SettingOption.Slider {
+public sealed interface ConfigOption permits ConfigOption.Toggle, ConfigOption.Choice, ConfigOption.Slider {
 
 	String key();
 
-	void reset(LeafyConfig config, LeafyConfig defaults);
+	void reset(TalkingHudsConfig config, TalkingHudsConfig defaults);
 
 	default MutableComponent label() {
-		return TalkingHuds.text("settings." + key());
+		return TalkingHuds.text("config.option." + key() + ".name");
 	}
 
 	default MutableComponent tooltip() {
-		return TalkingHuds.text("settings." + key() + ".tooltip");
+		return TalkingHuds.text("config.option." + key() + ".description");
 	}
 
-	record Toggle(String key, Predicate<LeafyConfig> getter, BiConsumer<LeafyConfig, Boolean> setter) implements SettingOption {
+	record Toggle(String key, Predicate<TalkingHudsConfig> getter, BiConsumer<TalkingHudsConfig, Boolean> setter) implements ConfigOption {
 
-		public boolean get(LeafyConfig config) {
+		public boolean get(TalkingHudsConfig config) {
 			return getter.test(config);
 		}
 
-		public void set(LeafyConfig config, boolean value) {
+		public void set(TalkingHudsConfig config, boolean value) {
 			setter.accept(config, value);
 		}
 
 		@Override
-		public void reset(LeafyConfig config, LeafyConfig defaults) {
+		public void reset(TalkingHudsConfig config, TalkingHudsConfig defaults) {
 			set(config, get(defaults));
 		}
 	}
 
 	record Choice<T>(String key, Supplier<T[]> values, Function<T, Component> text,
-	                 Function<LeafyConfig, T> getter, BiConsumer<LeafyConfig, T> setter,
+	                 Function<TalkingHudsConfig, T> getter, BiConsumer<TalkingHudsConfig, T> setter,
 	                 int columns, @Nullable CellIcon<T> icon,
-	                 @Nullable Function<LeafyConfig, Component> custom) implements SettingOption {
+	                 @Nullable Function<TalkingHudsConfig, Component> custom) implements ConfigOption {
 
 		public Choice(String key, Supplier<T[]> values, Function<T, Component> text,
-		              Function<LeafyConfig, T> getter, BiConsumer<LeafyConfig, T> setter) {
+		              Function<TalkingHudsConfig, T> getter, BiConsumer<TalkingHudsConfig, T> setter) {
 			this(key, values, text, getter, setter, 1, null, null);
 		}
 
-		public Component valueText(LeafyConfig config) {
+		public Component valueText(TalkingHudsConfig config) {
 			Component label = custom == null ? null : custom.apply(config);
 			return label != null ? label : text.apply(get(config));
 		}
 
-		public T get(LeafyConfig config) {
+		public T get(TalkingHudsConfig config) {
 			return getter.apply(config);
 		}
 
-		public void set(LeafyConfig config, T value) {
+		public void set(TalkingHudsConfig config, T value) {
 			setter.accept(config, value);
 		}
 
 		@Override
-		public void reset(LeafyConfig config, LeafyConfig defaults) {
+		public void reset(TalkingHudsConfig config, TalkingHudsConfig defaults) {
 			set(config, get(defaults));
 		}
 	}
@@ -79,23 +80,23 @@ public sealed interface SettingOption permits SettingOption.Toggle, SettingOptio
 	}
 
 	record Slider(String key, double min, double max, double step, DoubleFunction<String> format,
-	              ToDoubleFunction<LeafyConfig> getter, ObjDoubleConsumer<LeafyConfig> setter) implements SettingOption {
+	              ToDoubleFunction<TalkingHudsConfig> getter, ObjDoubleConsumer<TalkingHudsConfig> setter) implements ConfigOption {
 
-		public double get(LeafyConfig config) {
+		public double get(TalkingHudsConfig config) {
 			return getter.applyAsDouble(config);
 		}
 
-		public void set(LeafyConfig config, double value) {
+		public void set(TalkingHudsConfig config, double value) {
 			setter.accept(config, snap(value));
 		}
 
 		public double snap(double value) {
 			double snapped = Math.round(value / step) * step;
-			return Math.max(min, Math.min(max, snapped));
+			return Math.clamp(snapped, min, max);
 		}
 
 		@Override
-		public void reset(LeafyConfig config, LeafyConfig defaults) {
+		public void reset(TalkingHudsConfig config, TalkingHudsConfig defaults) {
 			set(config, get(defaults));
 		}
 	}

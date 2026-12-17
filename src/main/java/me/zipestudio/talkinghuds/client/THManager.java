@@ -1,7 +1,8 @@
 package me.zipestudio.talkinghuds.client;
 
 import me.zipestudio.talkinghuds.client.voice.TalkerProfile;
-import me.zipestudio.talkinghuds.config.LeafyConfig;
+import me.zipestudio.talkinghuds.config.TalkingHudsConfig;
+import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
@@ -20,7 +21,7 @@ public final class THManager {
 	}
 
 	public static void talk(UUID uuid, double volume, long now) {
-		long fadeMs = LeafyConfig.getInstance().getFadeMs();
+		long fadeMs = TalkingHudsConfig.getInstance().getFadeMs();
 		TALKERS.compute(uuid, (key, profile) -> {
 			if (profile == null) {
 				return new TalkerProfile(key, volume, now);
@@ -53,7 +54,7 @@ public final class THManager {
 		}
 		float fadeIn = (float) (now - profile.getRiseStartMs()) / fadeMs;
 		float fadeOut = (float) (talkEnd + fadeMs - now) / fadeMs;
-		return Math.max(0f, Math.min(1f, Math.min(fadeIn, fadeOut)));
+		return Math.clamp(Math.min(fadeIn, fadeOut), 0f, 1f);
 	}
 
 	public static boolean isTalking(@Nullable TalkerProfile profile, long now) {

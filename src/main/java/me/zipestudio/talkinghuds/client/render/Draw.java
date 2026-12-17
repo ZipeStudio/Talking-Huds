@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 
 public final class Draw {
 
@@ -77,7 +78,7 @@ public final class Draw {
 
 	public static void sprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int argb) {
 		//? if >=1.21.6 {
-		graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height, argb);
+		graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, x, y, width, height, argb);
 		//?} else {
 		/*com.mojang.blaze3d.systems.RenderSystem.enableBlend();
 		com.mojang.blaze3d.systems.RenderSystem.setShaderColor((argb >> 16 & 0xFF) / 255f, (argb >> 8 & 0xFF) / 255f,
@@ -95,7 +96,7 @@ public final class Draw {
 	}
 
 	public static int argb(float alpha, int rgb) {
-		int a = Math.round(Math.max(0f, Math.min(1f, alpha)) * 255f);
+		int a = Math.round(Math.clamp(alpha, 0f, 1f) * 255f);
 		return a << 24 | (rgb & 0xFFFFFF);
 	}
 

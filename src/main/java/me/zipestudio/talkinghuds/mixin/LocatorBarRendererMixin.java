@@ -25,9 +25,15 @@ public class LocatorBarRendererMixin {
 	//?} else {
 	/*@Inject(method = "render", at = @At("TAIL"))
 	*///?}
-	private void talking_huds$renderTalkers(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//? if >=26.4 {
+	private void talking_huds$renderTalkers(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		TalkingBarRenderer.markShown(graphics.deltaTracker());
+	}
+	//?} else {
+	/*private void talking_huds$renderTalkers(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
 		TalkingBarRenderer.markShown(deltaTracker);
 	}
+	*///?}
 
 	//? if >=26.1 {
 	@ModifyArg(method = "extractRenderState", at = @At(value = "INVOKE",

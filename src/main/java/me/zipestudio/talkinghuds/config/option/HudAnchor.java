@@ -49,7 +49,7 @@ public enum HudAnchor implements EnumWithText {
 	}
 
 	public static int clamp(int value, int min, int max) {
-		return Mth.clamp(value, min, Math.max(min, max));
+		return Math.clamp(value, min, Math.max(min, max));
 	}
 
 	public static HudAnchor fromPoint(int x, int y, int guiWidth, int guiHeight) {
